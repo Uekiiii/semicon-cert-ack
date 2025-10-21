@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Acknowledgment</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logoBar">
+        <img src="/assets/logo-uitm.svg" alt="UiTM">
+        <img src="/assets/logo-ibe.svg" alt="IBE">
+        <div class="titleWrap">
+          <p class="byline">Institute of Business Excellence · UiTM</p>
+          <h1>Certificate Acknowledgment</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <section class="section">
+          <h2>Participant Information Details</h2>
+          <p class="small" style="margin-top:6px">
+            Fill in your details to acknowledge you have received your certificate. A secure download link will be generated immediately.
+          </p>
+
+          <form id="ackForm" style="margin-top:18px">
+            <div class="row">
+              <div>
+                <label class="label">Full Name <span style="color:#fb7185">*</span></label>
+                <input class="input" type="text" name="name" placeholder="e.g., Ali Bin Abu" required>
+              </div>
+              <div>
+                <label class="label">IC / ID Number <span style="color:#fb7185">*</span></label>
+                <input class="input" id="icInput" type="text" name="ic" placeholder="XXXXXX-XX-XXXX" inputmode="numeric" maxlength="14" required>
+                <div id="icError" class="errorMsg">IC must be 12 digits (format: XXXXXX-XX-XXXX).</div>
+              </div>
+              <div>
+                <label class="label">Email <span style="color:#fb7185">*</span></label>
+                <input class="input" type="email" name="email" placeholder="name@example.com" required>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; align-items:start">
+              <input id="ackCb" type="checkbox" class="checkbox">
+              <label for="ackCb" class="small" style="color:#cbd5e1">
+                I acknowledge that I am submitting this form to obtain my official certificate for the Strategic Talent Development Program 2025 (Semiconductor Industry).
+              </label>
+            </div>
+
+            <div id="alert" class="alert" style="margin-top:12px"></div>
+
+            <div style="margin-top:16px">
+              <button type="submit" id="submitBtn" class="btn">
+                <span id="btnText">Submit & Get Link</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="successPanel" class="separator" style="display:none">
+            <div class="badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.75 16.5l-4.5-4.5L7.5 9.75l2.25 2.25L16.5 5.25 18.75 7.5l-9 9z"/></svg>
+              Thank you! Acknowledgment recorded.
+            </div>
+            <a id="downloadBtn" href="#" class="btn" style="margin-top:12px; background-image:linear-gradient(90deg,#10b981,#059669)">Download Certificate</a>
+            <p class="small" style="margin-top:6px">Note: the link expires in 15 minutes.</p>
+          </div>
+        </section>
+
+        <aside class="section alt">
+          <h3 style="margin:0">How it works</h3>
+          <ul class="small" style="margin:10px 0 0 14px; line-height:1.8">
+            <li>Fill in your details.</li>
+            <li>Submit to generate a secure link.</li>
+            <li>Download your certificate immediately.</li>
+          </ul>
+          <div class="small" style="margin-top:14px; padding:12px; border-radius:14px; outline:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06)">
+            Having trouble? Re-submit to get a fresh link, or contact the organizer.
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="footer">© <span id="year"></span> Institute of Business Excellence (IBE) · UiTM</div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
